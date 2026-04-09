@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentLens - Sistem Pencatatan Rental Kamera</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <img src="img/logo.png" alt="RentLens Logo" class="nav-logo">
+            <h1 class="brand-text">Rent<span class="gold">Lens</span></h1>
+        </div>
+        <div class="nav-links">
+            <a href="#katalog" class="nav-link">Katalog</a>
+            <a href="#formSewa" class="nav-link">Sewa</a>
+            <a href="#riwayat" class="nav-link">Riwayat</a>
+        </div>
+    </nav>
+
+    <!-- Hero section -->
+    <section class="hero">
+        <h2>Sewa Peralatan <span class="gold">Fotografi</span> Terbaik</h2>
+        <p>Pilih kamera dari katalog, atur durasi sewa, dan simpan data penyewaan dengan mudah.</p>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-row">
+        <div class="stat-card">
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-label">Total Transaksi</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="statAktif">0</div>
+            <div class="stat-label">Sewa Aktif</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="statSelesai">0</div>
+            <div class="stat-label">Selesai</div>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <!-- Catalog -->
+        <section id="katalog">
+            <h2 class="section-title">🎬 Katalog Kamera</h2>
+            <p class="section-sub">Klik "Tambah" untuk memasukkan kamera ke daftar sewa.</p>
+            <div class="catalog-grid" id="catalogGrid"></div>
+        </section>
+
+        <!-- Rental form -->
+        <section class="card" id="formSewa">
+            <h2 class="card-title">📝 Form Penyewaan</h2>
+
+            <div class="form-top-grid">
+                <div class="form-group-inline">
+                    <label for="nama">Nama Penyewa</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div class="form-group-inline">
+                    <label for="tanggalSewa">Tanggal Sewa</label>
+                    <input type="date" id="tanggalSewa" required>
+                </div>
+            </div>
+
+            <div id="cartTableWrap" style="display:none;">
+                <div class="cart-header-row">
+                    <span class="cart-header-label">Daftar Kamera Dipilih</span>
+                    <div class="samakan-row">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="toggleSamakan" checked>
+                            <span>Samakan semua hari</span>
+                        </label>
+                        <input type="number" id="hariGlobal" class="input-hari-global" min="1" value="1">
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Kamera</th>
+                                <th>Hari Sewa</th>
+                                <th>Subtotal</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="cartBody"></tbody>
+                    </table>
+                </div>
+                <div class="cart-summary">
+                    <div class="cart-summary-left"><span id="cartItemCount">0</span> item</div>
+                    <div class="cart-summary-right">Total: <strong class="gold" id="cartGrandTotal">Rp 0</strong></div>
+                </div>
+            </div>
+
+            <div class="cart-empty" id="cartEmpty">
+                <p>📭 Belum ada kamera dipilih. Pilih dari katalog di atas.</p>
+            </div>
+
+            <button class="btn btn-primary" id="btnSimpan" disabled>Simpan Data Sewa</button>
+        </section>
+
+        <!-- Transaction history -->
+        <section class="card" id="riwayat">
+            <h2 class="card-title">📋 Riwayat Data Sewa</h2>
+
+            <!-- Filter & Sort Bar -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select id="filterStatus">
+                        <option value="Semua">Semua</option>
+                        <option value="Aktif">Aktif</option>
+                        <option value="Selesai">Selesai</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Urutkan</label>
+                    <select id="sortBy">
+                        <option value="terbaru">Terbaru</option>
+                        <option value="terlama">Terlama</option>
+                        <option value="total-tinggi">Total Tertinggi</option>
+                        <option value="total-rendah">Total Terendah</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Cari Nama</label>
+                    <input type="text" id="searchNama" placeholder="Ketik nama...">
+                </div>
+            </div>
+
+            <div id="riwayatList"></div>
+            <div class="empty-state" id="pesanKosong">
+                <div class="empty-icon">📭</div>
+                <p>Belum ada data sewa.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        &copy; 24081010117 - Andhika Ardi Triyasa
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
