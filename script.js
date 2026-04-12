@@ -1,10 +1,5 @@
-// ============================================
-// RentLens — CRUD + Katalog + Filter + Tanggal
-// Vanilla JavaScript (localStorage)
-// ============================================
-
 var STORAGE_KEY = 'rentlens_data';
-// Harga per item berbeda — ada di KATALOG[].harga
+// Catatan: Tiap item harganya beda-beda ya, cek di property KATALOG[].harga
 function cariHarga(namaKamera) {
     for (var i = 0; i < KATALOG.length; i++) {
         if (KATALOG[i].nama === namaKamera) return KATALOG[i].harga;
@@ -13,34 +8,32 @@ function cariHarga(namaKamera) {
 }
 
 var KATALOG = [
-    { brand: 'Sony',        nama: 'Sony FX6 Cinema Line',             harga: 1100000, img: 'img/sony_fx6_cinema_line.jpg' },
-    { brand: 'Sony',        nama: 'Sony FX3 Cinema Line',             harga: 650000,  img: 'img/sony_fx3_cinema_line.jpg' },
-    { brand: 'Sony',        nama: 'Sony A7S Mark III',                harga: 650000,  img: 'img/sony_a7s_mark_iii.jpg' },
-    { brand: 'Sony',        nama: 'Sony FX30 Cinema Line',            harga: 400000,  img: 'img/sony_fx30_cinema_line.jpg' },
-    { brand: 'Blackmagic',  nama: 'BMPCC 6K G2',                      harga: 600000,  img: 'img/blackmagic_design_pocket_cinema_camera_bmpcc_6k_g2.jpg' },
-    { brand: 'Fujifilm',    nama: 'Fujifilm X-T5',                    harga: 350000,  img: 'img/fujifilm_x_t5.jpg' },
-    { brand: 'DJI',         nama: 'DJI Mavic Air 2S Fly More Combo',  harga: 1000000, img: 'img/dji_mavic_air_2s_fly_more_combo.jpg' },
-    { brand: 'DJI',         nama: 'DJI Osmo Pocket 3 Creator Combo',  harga: 250000,  img: 'img/dji_osmo_pocket_3_creator_combo.jpg' },
-    { brand: 'Insta360',    nama: 'Insta360 X4 360° 8K Camera',       harga: 350000,  img: 'img/insta360_x4_360_8k_camera.jpg' },
-    { brand: 'Sony Lens',   nama: 'G Master Fix 4 Lens Package',      harga: 1000000, img: 'img/sony_g_master_fix_4_lens_package_24_35_50_85mm_.jpg' },
-    { brand: 'Sony Lens',   nama: 'G Master Trinity Lens Package',    harga: 800000,  img: 'img/sony_g_master_trinity_lens_package_16_35_24_70_70_200mm_.jpg' },
-    { brand: 'Samyang',     nama: 'VDSLR MK2 4 Lens EF Package',      harga: 400000,  img: 'img/samyang_vdslr_mk2_4_lens_ef_package_24_35_50_85mm_.jpg' },
-    { brand: 'Fujifilm',    nama: 'Fujifilm XF 16-55mm f/2.8',        harga: 175000,  img: 'img/fujifilm_xf_16_55mm_f_2_8_r_lm_wr.jpg' },
-    { brand: 'DJI',         nama: 'DJI Ronin S3 / RS3 Pro Combo',     harga: 500000,  img: 'img/dji_ronin_s3_rs3_pro_combo.jpg' },
-    { brand: 'Atomos',      nama: 'Ninja V+ Plus 8K Monitor',         harga: 500000,  img: 'img/atomos_ninja_v_plus_5_2_8k_hdmi_h_265_raw_recording_monitor_ssd_1_tb_.jpg' },
-    { brand: 'Hollyland',   nama: 'Solidcom C1-6S Intercom',          harga: 600000,  img: 'img/hollyland_solidcom_c1_6s_intercom_6_person.jpg' }
+    { brand: 'Sony', nama: 'Sony FX6 Cinema Line', harga: 1100000, img: 'img/sony_fx6_cinema_line.jpg' },
+    { brand: 'Sony', nama: 'Sony FX3 Cinema Line', harga: 650000, img: 'img/sony_fx3_cinema_line.jpg' },
+    { brand: 'Sony', nama: 'Sony A7S Mark III', harga: 650000, img: 'img/sony_a7s_mark_iii.jpg' },
+    { brand: 'Sony', nama: 'Sony FX30 Cinema Line', harga: 400000, img: 'img/sony_fx30_cinema_line.jpg' },
+    { brand: 'Blackmagic', nama: 'BMPCC 6K G2', harga: 600000, img: 'img/blackmagic_design_pocket_cinema_camera_bmpcc_6k_g2.jpg' },
+    { brand: 'Fujifilm', nama: 'Fujifilm X-T5', harga: 350000, img: 'img/fujifilm_x_t5.jpg' },
+    { brand: 'DJI', nama: 'DJI Mavic Air 2S Fly More Combo', harga: 1000000, img: 'img/dji_mavic_air_2s_fly_more_combo.jpg' },
+    { brand: 'DJI', nama: 'DJI Osmo Pocket 3 Creator Combo', harga: 250000, img: 'img/dji_osmo_pocket_3_creator_combo.jpg' },
+    { brand: 'Insta360', nama: 'Insta360 X4 360° 8K Camera', harga: 350000, img: 'img/insta360_x4_360_8k_camera.jpg' },
+    { brand: 'Sony Lens', nama: 'G Master Fix 4 Lens Package', harga: 1000000, img: 'img/sony_g_master_fix_4_lens_package_24_35_50_85mm_.jpg' },
+    { brand: 'Sony Lens', nama: 'G Master Trinity Lens Package', harga: 800000, img: 'img/sony_g_master_trinity_lens_package_16_35_24_70_70_200mm_.jpg' },
+    { brand: 'Samyang', nama: 'VDSLR MK2 4 Lens EF Package', harga: 400000, img: 'img/samyang_vdslr_mk2_4_lens_ef_package_24_35_50_85mm_.jpg' },
+    { brand: 'Fujifilm', nama: 'Fujifilm XF 16-55mm f/2.8', harga: 175000, img: 'img/fujifilm_xf_16_55mm_f_2_8_r_lm_wr.jpg' },
+    { brand: 'DJI', nama: 'DJI Ronin S3 / RS3 Pro Combo', harga: 500000, img: 'img/dji_ronin_s3_rs3_pro_combo.jpg' },
+    { brand: 'Atomos', nama: 'Ninja V+ Plus 8K Monitor', harga: 500000, img: 'img/atomos_ninja_v_plus_5_2_8k_hdmi_h_265_raw_recording_monitor_ssd_1_tb_.jpg' },
+    { brand: 'Hollyland', nama: 'Solidcom C1-6S Intercom', harga: 600000, img: 'img/hollyland_solidcom_c1_6s_intercom_6_person.jpg' }
 ];
 
 var keranjang = [];
 
-// ===========================
-// localStorage
-// ===========================
+// Urusan Tarik Simpan Data ke LocalStorage
 function ambilData() {
     var json = localStorage.getItem(STORAGE_KEY);
     if (!json) return [];
     var data = JSON.parse(json);
-    // Migrasi format lama
+    // Jaga-jaga buat susunan data model kepanjangan/lawas (Migrasi Data)
     if (data.length > 0 && !data[0].items) {
         var m = [];
         for (var i = 0; i < data.length; i++) {
@@ -68,7 +61,7 @@ function formatRupiah(n) {
 
 function formatTanggal(dateStr) {
     if (!dateStr) return '-';
-    var bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    var bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
     var parts = dateStr.split('-');
     var d = parseInt(parts[2]);
     var m = parseInt(parts[1]) - 1;
@@ -76,9 +69,7 @@ function formatTanggal(dateStr) {
     return d + ' ' + bulan[m] + ' ' + y;
 }
 
-// ===========================
-// Set tanggal hari ini sebagai default
-// ===========================
+// Biar Tanggal Otomatis Terisi Hari Ini Saja
 function setDefaultTanggal() {
     var today = new Date();
     var yyyy = today.getFullYear();
@@ -87,14 +78,12 @@ function setDefaultTanggal() {
     document.getElementById('tanggalSewa').value = yyyy + '-' + mm + '-' + dd;
 }
 
-// ===========================
-// Katalog
-// ===========================
+// Urusan Nampilin Katalog Kamera
 function renderKatalog() {
     var grid = document.getElementById('catalogGrid');
     grid.innerHTML = '';
     for (var i = 0; i < KATALOG.length; i++) {
-        (function(idx) {
+        (function (idx) {
             var item = KATALOG[idx];
             var ada = cekKeranjang(item.nama);
             var div = document.createElement('div');
@@ -110,7 +99,7 @@ function renderKatalog() {
             var btn = document.createElement('button');
             btn.className = 'btn-sewa-catalog' + (ada ? ' added' : '');
             btn.textContent = ada ? '✓ Ditambahkan' : '+ Tambah';
-            if (!ada) { btn.onclick = function() { tambahKeranjang(item.nama); }; }
+            if (!ada) { btn.onclick = function () { tambahKeranjang(item.nama); }; }
             body.appendChild(btn);
             div.appendChild(img);
             div.appendChild(body);
@@ -124,9 +113,7 @@ function cekKeranjang(nama) {
     return false;
 }
 
-// ===========================
-// Keranjang
-// ===========================
+// Fitur-fitur Keranjang Belanjaan
 function tambahKeranjang(namaKamera) {
     if (cekKeranjang(namaKamera)) return;
     var h = parseInt(document.getElementById('hariGlobal').value) || 1;
@@ -159,7 +146,7 @@ function renderCart() {
     var grand = 0;
 
     for (var i = 0; i < keranjang.length; i++) {
-        (function(idx) {
+        (function (idx) {
             var item = keranjang[idx];
             var sub = item.hari * (item.harga || cariHarga(item.nama));
             grand += sub;
@@ -172,7 +159,7 @@ function renderCart() {
             var inp = document.createElement('input');
             inp.type = 'number'; inp.className = 'input-hari-item'; inp.min = '1';
             inp.value = item.hari; inp.disabled = samakan;
-            inp.oninput = function() {
+            inp.oninput = function () {
                 keranjang[idx].hari = Math.max(1, parseInt(this.value) || 1);
                 updateCartTotals();
             };
@@ -184,7 +171,7 @@ function renderCart() {
             var tdDel = document.createElement('td');
             var btnDel = document.createElement('button');
             btnDel.className = 'btn-remove-item'; btnDel.textContent = '✕';
-            btnDel.onclick = function() { hapusKeranjang(idx); };
+            btnDel.onclick = function () { hapusKeranjang(idx); };
             tdDel.appendChild(btnDel);
 
             tr.appendChild(tdNo); tr.appendChild(tdNm); tr.appendChild(tdH);
@@ -223,9 +210,7 @@ function updateHariGlobal() {
     renderCart();
 }
 
-// ===========================
-// SIMPAN
-// ===========================
+// Eksekusi Menyimpan Sewa Baru
 function simpanSewa() {
     var nama = document.getElementById('nama').value.trim();
     var tanggal = document.getElementById('tanggalSewa').value;
@@ -259,36 +244,34 @@ function simpanSewa() {
     document.getElementById('hariGlobal').value = 1;
     renderKatalog();
     renderCart();
-    renderRiwayat();
+    iwayatiwayat();
     document.getElementById('riwayat').scrollIntoView({ behavior: 'smooth' });
 }
 
-// ===========================
-// RIWAYAT + FILTER + SORT
-// ===========================
+// Nampilin Riwayat Sekaligus Alat Saring & Mengurutkan Data
 function renderRiwayat() {
     var data = ambilData();
     var container = document.getElementById('riwayatList');
     var empty = document.getElementById('pesanKosong');
 
-    // Filter
+    // Ini nilainya dari kolom penyaring (Filter)
     var filterStatus = document.getElementById('filterStatus').value;
     var searchNama = document.getElementById('searchNama').value.trim().toLowerCase();
     var sortBy = document.getElementById('sortBy').value;
 
-    // Apply filters
+    // Terapin Penyaringannya yuk
     var filtered = [];
     for (var i = 0; i < data.length; i++) {
         var trx = data[i];
-        // Status filter
+        // Kalo statusnya gak cocok dibuang aja
         if (filterStatus !== 'Semua' && trx.status !== filterStatus) continue;
-        // Search filter
+        // Kalo namanya gak sesuai kata pencarian biarin lewat
         if (searchNama && trx.nama.toLowerCase().indexOf(searchNama) === -1) continue;
         filtered.push({ data: trx, originalIndex: i });
     }
 
-    // Sort
-    filtered.sort(function(a, b) {
+    // Nah sekarang diurutin (Sort)
+    filtered.sort(function (a, b) {
         if (sortBy === 'terbaru') return (b.data.tanggal || '').localeCompare(a.data.tanggal || '');
         if (sortBy === 'terlama') return (a.data.tanggal || '').localeCompare(b.data.tanggal || '');
         if (sortBy === 'nama-az') return a.data.nama.localeCompare(b.data.nama);
@@ -306,7 +289,7 @@ function renderRiwayat() {
         empty.style.display = 'none';
 
         for (var f = 0; f < filtered.length; f++) {
-            (function(entry) {
+            (function (entry) {
                 var trx = entry.data;
                 var idx = entry.originalIndex;
                 var badgeClass = trx.status === 'Aktif' ? 'badge-aktif' : 'badge-selesai';
@@ -314,7 +297,7 @@ function renderRiwayat() {
                 var card = document.createElement('div');
                 card.className = 'riwayat-card';
 
-                // Top
+                // Bagian Depan Kartunya
                 var top = document.createElement('div');
                 top.className = 'riwayat-top';
 
@@ -334,7 +317,7 @@ function renderRiwayat() {
                 info.appendChild(h3);
                 info.appendChild(meta);
 
-                // Actions
+                // Kumpulan Tombol Aksi Lanjut
                 var actions = document.createElement('div');
                 actions.className = 'riwayat-actions';
 
@@ -342,7 +325,7 @@ function renderRiwayat() {
                     var btnDone = document.createElement('button');
                     btnDone.className = 'btn-aksi btn-selesai';
                     btnDone.textContent = 'Selesai';
-                    btnDone.onclick = function() {
+                    btnDone.onclick = function () {
                         var d = ambilData(); d[idx].status = 'Selesai'; simpanKeStorage(d); renderRiwayat();
                     };
                     actions.appendChild(btnDone);
@@ -351,20 +334,20 @@ function renderRiwayat() {
                 var btnEdit = document.createElement('button');
                 btnEdit.className = 'btn-aksi btn-edit';
                 btnEdit.textContent = 'Edit';
-                btnEdit.onclick = function() { editTransaksi(idx); };
+                btnEdit.onclick = function () { editTransaksi(idx); };
                 actions.appendChild(btnEdit);
 
                 var btnDel = document.createElement('button');
                 btnDel.className = 'btn-aksi btn-hapus';
                 btnDel.textContent = 'Hapus';
-                btnDel.onclick = function() { showConfirm(card, idx); };
+                btnDel.onclick = function () { showConfirm(card, idx); };
                 actions.appendChild(btnDel);
 
                 top.appendChild(info);
                 top.appendChild(actions);
                 card.appendChild(top);
 
-                // Items
+                // Daftar Belanjaan di Dalamnya
                 var itemsDiv = document.createElement('div');
                 itemsDiv.className = 'riwayat-items';
                 for (var j = 0; j < trx.items.length; j++) {
@@ -383,7 +366,7 @@ function renderRiwayat() {
                 }
                 card.appendChild(itemsDiv);
 
-                // Footer
+                // Bagian Paling Bawah, Isinya Nominal Harga
                 var footer = document.createElement('div');
                 footer.className = 'riwayat-footer';
                 footer.innerHTML = '<span class="total-label">Total Bayar</span><span class="total-value">' + formatRupiah(trx.total) + '</span>';
@@ -397,9 +380,7 @@ function renderRiwayat() {
     updateStats(data);
 }
 
-// ===========================
-// Inline confirm (no browser confirm())
-// ===========================
+// Munculin Peringatan Hapus Cantik, Bukan Pop-up Norak Bawaan Browser
 function showConfirm(cardEl, idx) {
     var existing = cardEl.querySelector('.confirm-bar');
     if (existing) { existing.remove(); return; }
@@ -411,20 +392,18 @@ function showConfirm(cardEl, idx) {
     var btnYes = document.createElement('button');
     btnYes.className = 'btn-confirm-yes';
     btnYes.textContent = 'Ya, Hapus';
-    btnYes.onclick = function() {
+    btnYes.onclick = function () {
         var d = ambilData(); d.splice(idx, 1); simpanKeStorage(d); renderRiwayat();
     };
     var btnNo = document.createElement('button');
     btnNo.className = 'btn-confirm-no';
     btnNo.textContent = 'Batal';
-    btnNo.onclick = function() { bar.remove(); };
+    btnNo.onclick = function () { bar.remove(); };
     bar.appendChild(msg); bar.appendChild(btnNo); bar.appendChild(btnYes);
     cardEl.appendChild(bar);
 }
 
-// ===========================
-// Edit
-// ===========================
+// Fungsi Buat Mengubah Data yang Udah Ada (Edit)
 function editTransaksi(idx) {
     var data = ambilData();
     var trx = data[idx];
@@ -442,9 +421,7 @@ function editTransaksi(idx) {
     document.getElementById('formSewa').scrollIntoView({ behavior: 'smooth' });
 }
 
-// ===========================
-// Stats
-// ===========================
+// Ngitung Ulang Angka-angka Singkat Buat Statistik Awal
 function updateStats(data) {
     var a = 0, s = 0;
     for (var i = 0; i < data.length; i++) {
@@ -455,17 +432,15 @@ function updateStats(data) {
     document.getElementById('statSelesai').textContent = s;
 }
 
-// ===========================
-// Init
-// ===========================
-document.addEventListener('DOMContentLoaded', function() {
+// Waktu Halaman Baru Terbuka Pertama Kali, Langsung Jalankan Ini
+document.addEventListener('DOMContentLoaded', function () {
     setDefaultTanggal();
 
     document.getElementById('btnSimpan').onclick = simpanSewa;
     document.getElementById('toggleSamakan').onchange = toggleSamakan;
     document.getElementById('hariGlobal').oninput = updateHariGlobal;
 
-    // Filter & Sort listeners — re-render riwayat on change
+    // Kalau opsi sortir atau filternya diubah, langsung render ulang riwayatnya
     document.getElementById('filterStatus').onchange = renderRiwayat;
     document.getElementById('sortBy').onchange = renderRiwayat;
     document.getElementById('searchNama').oninput = renderRiwayat;
