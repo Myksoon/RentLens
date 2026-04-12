@@ -42,10 +42,6 @@ Since RentLens is a pure front-end application, setup is incredibly straightforw
 
 3. Voilà! The app is ready to use and automatically creates an isolated local storage environment to track your rental tests.
 
-## 📸 Screenshots
-
-*(To be added manually once uploaded to GitHub - you can insert screenshots of the homepage, cart form, and history cards here)*
-
 ## 🤝 Contribution
 
 This project was built to demonstrate an understanding of core Web Development principles (DOM Events, Forms, LocalStorage, Grid Layouts). Pull requests, issues, and feature suggestions are welcome and appreciated.
