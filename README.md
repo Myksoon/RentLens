@@ -1,50 +1,61 @@
 <div align="center">
-  <img src="img/logo.png" alt="RentLens Logo" width="120" />
+  <img src="img/logo.png" alt="Logo RentLens" width="120" />
   <h1>RentLens Camera Rental</h1>
-  <p><strong>A Modern, Native JavaScript Camera Rental Management System</strong></p>
+  <p><strong>Aplikasi Web Manajemen Rental Kamera Menggunakan JavaScript Vanilla</strong></p>
 </div>
 
 <br/>
 
-**RentLens** is a fully functional, front-end web application built explicitly using Vanilla HTML, CSS, and JavaScript. Originally developed for a university project, the system provides a professional, lightweight, and database-free (utilizing `localStorage`) approach to managing a camera rental catalog and tracking transaction history.
+**RentLens** adalah aplikasi web *front-end* yang berfungsi penuh, dibangun secara eksplisit menggunakan HTML, CSS, dan JavaScript Vanilla. Awalnya dikembangkan untuk tugas mata kuliah, sistem ini memberikan pendekatan profesional, ringan, dan tanpa *database* (memanfaatkan `localStorage`) untuk mengelola daftar rental kamera dan melacak riwayat transaksi.
 
-It features a beautiful light-mode semantic UI inspired by premium camera rental platforms (e.g. *Imajirent*).
+Aplikasi ini menampilkan antarmuka semantik *light-mode* yang indah, terinspirasi dari platform rental kamera premium seperti *Imajirent*.
 
-## ✨ Features
+## ✨ Fitur
 
-- **Dynamic Catalog:** Browse an extensive list of 16 meticulously priced professional camera kits, lenses, drones, and accessories perfectly bound to real-world images.
-- **Cart & Multi-Item Transactions:** Add multiple items into a rental cart. Set durations individually for each item or sync them globally across the entire cart. Subtotals and grand totals are calculated dynamically based on native JSON per-item pricing schemas.
-- **Persistent Storage:** All transaction history is gracefully stored directly on the user's browser via HTML5 `localStorage`. No database setup necessary!
-- **History Tracking & Filtering:** View previously rented items organized thoughtfully per user. Features robust sorting mechanisms (by Dates, Grand Totals) and Search-By-Name filters.
-- **CRUD Capable:** Complete Create, Read, Update (edit cart data), and Delete (with custom inline confirmations) functionality without ever making an XHR request or refreshing the browser.
-- **Responsive Design:** Polished desktop interface that perfectly fluidly adapts to mobile views, featuring grid stackings and scrollable cart wrappers.
-- **Dual-Font Typography:** Uses Google's `Outfit`, `Poppins`, `Playfair Display`, and `Space Grotesk` fonts to achieve an elegant aesthetic.
+- **Katalog Dinamis:** Jelajahi daftar lebih dari 16 pilihan kit kamera profesional, lensa, drone, dan aksesori yang telah dilengkapi harga dan disandingkan dengan gambar asli.
+- **Keranjang & Transaksi Banyak Item:** Tambahkan beberapa item ke dalam keranjang rental. Atur durasi penyewaan untuk masing-masing item, atau sinkronkan secara global untuk seluruh item di keranjang. Subtotal dan total akhir dihitung secara dinamis berdasarkan data skema harga *native* JSON per-item.
+- **Penyimpanan Persisten:** Semua riwayat transaksi disimpan secara elegan langsung di *browser* pengguna melalui fitur `localStorage` HTML5. Tidak perlu menyiapkan basis data (*database*)!
+- **Pelacakan & Filter Riwayat:** Lihat kembali item yang pernah disewakan yang tersusun rapi untuk masing-masing penyewa. Memiliki fitur pengurutan data (*sorting*) yang lengkap (Berdasarkan Tanggal, Total Harga) serta kelengkapan filter Pencarian Berdasarkan Nama.
+- **Mendukung CRUD:** Fungsionalitas *Create*, *Read*, *Update* (mengedit data di keranjang), dan *Delete* (lengkap dengan konfirmasi sebaris kustom) secara penuh tanpa perlu memicu *request* XHR (API) dan tanpa perlu me-*refresh* *browser*.
+- **Desain Responsif:** Tampilan desktop yang dipoles sedemikian rupa sehingga tetap tampil optimal jika diakses lewat *smartphone*. Tersusun menggunakan *grid* dan *wrapper* keranjang yang bisa di-*scroll*.
+- **Tipografi Dua Font:** Memadukan font Google `Outfit`, `Poppins`, `Playfair Display`, dan `Space Grotesk` untuk mencapai estetika visual yang elegan.
 
-## 🛠 Tech Stack
+## 🛠 Teknologi
 
-- **HTML5:** Semantic architecture.
-- **CSS3:** Custom utility classes, CSS Variables for seamless light-theme toggling, CSS Grid/Flexbox layouts. No Bootstrap or CSS frameworks used.
-- **Vanilla JavaScript (ES6):** Complete application logic, DOM manipulation, and persistence handling handled natively via a single `script.js` file.
+- **HTML5:** Menggunakan arsitektur semantik HTML.
+- **CSS3:** Kelas utilitas kustom, penggunaan *CSS Variables*, serta layout dengan CSS Grid dan Flexbox. Tidak menggunakan Bootstrap atau *framework* CSS lainnya.
+- **Vanilla JavaScript (ES6):** Menggunakan murni JS untuk keseluruhan logika aplikasi, manipulasi DOM, maupun penanganan penyimpanan *localStorage* yang seluruhnya bermuara pada satu berkas `script.js`.
 
-## 🚀 Getting Started
+## 🚀 Panduan Memulai
 
-Since RentLens is a pure front-end application, setup is incredibly straightforward and doesn't require any package managers or local web servers to boot.
+Karena RentLens adalah aplikasi murni *front-end*, proses instalasinya sangat mudah dan tidak memerlukan *package manager* atau web server lokal untuk menjalankannya.
 
-1. **Clone the repository**
+1. **Kloning repositori**
    ```bash
-   git clone https://github.com/yourusername/rentlens.git
+   git clone https://github.com/username/rentlens.git
    ```
 
-2. **Open the project**
-   Navigate to the target directory and open `index.html` directly in your favorite modern browser:
-   - On Windows: Double-click `index.html`
-   - On macOS/Linux: `open index.html` or drag-and-drop the file into a browser.
+2. **Buka Proyek**
+   Masuk ke dalam direktori aplikasi dan buka file `index.html` langsung dari *browser* favorit Anda:
+   - Pada Windows: Klik ganda (*double-click*) `index.html`
+   - Pada macOS/Linux: Ketik `open index.html` di terminal atau *drag-and-drop* file tersebut ke *browser*.
 
-3. Voilà! The app is ready to use and automatically creates an isolated local storage environment to track your rental tests.
+3. Selesai! Aplikasi sudah dapat digunakan dan akan secara otomatis membuat isolasi memori di *local storage* untuk menyimpan data percobaan rental-mu.
 
-## 🤝 Contribution
+## 📸 Dokumentasi Tangkapan Layar
 
-This project was built to demonstrate an understanding of core Web Development principles (DOM Events, Forms, LocalStorage, Grid Layouts). Pull requests, issues, and feature suggestions are welcome and appreciated.
+### Halaman Utama
+![Halaman Utama](img/foto%20landing%20page.png)
+
+### Keranjang & Form Penyewaan
+![Formulir Rental](img/foto%20form.png)
+
+### Daftar Riwayat Transaksi
+![Riwayat Transaksi](img/foto%20riwayat.png)
+
+## 🤝 Kontribusi
+
+Proyek ini dibangun untuk mendemonstrasikan implementasi prinsip dasar dalam *Web Development* (*DOM Events*, *Forms*, *LocalStorage*, *Grid Layouts*). Semua *pull request*, *issue* maupun masukan pengembangan fitur akan sangat diapresiasi.
 
 ---
-*Developed with pristine attention to front-end aesthetics and zero third-party framework dependencies.*
+*Dikembangkan dengan penuh ketelitian pada nilai estetika antarmuka front-end dan dirancang tanpa kebergantungan terhadap framework pihak ketiga.*
