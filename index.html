@@ -5,12 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RentLens - Sistem Pencatatan Rental Kamera</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css"> <!-- Ngambil dari file style.css -->
 </head>
 
 <body>
 
-    <!-- Navbar -->
+    <!-- Top Navbar -->
     <nav class="navbar">
         <div class="nav-brand">
             <img src="img/logo.png" alt="RentLens Logo" class="nav-logo">
@@ -26,7 +26,7 @@
     <!-- Hero section -->
     <section class="hero">
         <h2>Sewa Peralatan <span class="gold">Fotografi</span> Terbaik</h2>
-        <p>Pilih kamera dari katalog, atur durasi sewa, dan simpan data penyewaan dengan mudah.</p>
+        <p>Pilih kamera dari katalog, atur durasi sewa, dan simpan data penyewaan dengan eazyy.</p>
     </section>
 
     <!-- Statistics -->
@@ -47,14 +47,14 @@
 
     <main class="container">
 
-        <!-- Catalog -->
+        <!-- Katalog -->
         <section id="katalog">
             <h2 class="section-title">🎬 Katalog Kamera</h2>
             <p class="section-sub">Klik "Tambah" untuk memasukkan kamera ke daftar sewa.</p>
-            <div class="catalog-grid" id="catalogGrid"></div>
+            <div class="catalog-grid" id="catalogGrid"></div> <!-- Grid Katalog -->
         </section>
 
-        <!-- Rental form -->
+        <!-- Form rental -->
         <section class="card" id="formSewa">
             <h2 class="card-title">📝 Form Penyewaan</h2>
 
@@ -65,7 +65,7 @@
                 </div>
                 <div class="form-group-inline">
                     <label for="tanggalSewa">Tanggal Sewa</label>
-                    <input type="date" id="tanggalSewa" required>
+                    <input type="date" id="tanggalSewa" required> <!-- Kalender -->
                 </div>
             </div>
 
@@ -107,11 +107,11 @@
             <button class="btn btn-primary" id="btnSimpan" disabled>Simpan Data Sewa</button>
         </section>
 
-        <!-- Transaction history -->
+        <!-- History transaksi -->
         <section class="card" id="riwayat">
             <h2 class="card-title">📋 Riwayat Data Sewa</h2>
 
-            <!-- Filter & Sort Bar -->
+            <!-- Filter dan sorting -->
             <div class="filter-bar">
                 <div class="filter-group">
                     <label>Status</label>
@@ -145,11 +145,12 @@
 
     </main>
 
+    <!-- Footer -->
     <footer class="footer">
         &copy; 24081010117 - Andhika Ardi Triyasa
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js"></script> <!-- Ngambil dari file script.js -->
 </body>
 
 </html>
